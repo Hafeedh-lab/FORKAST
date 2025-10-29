@@ -1,0 +1,28 @@
+[
+  {
+    "id": "asn_ramen_combo_001",
+    "name": "Midnight Ramen Duo",
+    "description": "Signature tonkotsu ramen with gyoza and bubble tea",
+    "cuisine": "asian",
+    "category": "drive_traffic",
+    "components": [
+      { "item": "Tonkotsu ramen", "qty": 1, "cogs": 3.2 },
+      { "item": "Pork gyoza", "qty": 4, "cogs": 0.9 },
+      { "item": "Brown sugar bubble tea", "qty": 1, "cogs": 0.95 }
+    ],
+    "suggestedPrice": 17.99,
+    "targetMargin": 0.57,
+    "bestTime": ["dinner", "late_night"],
+    "bestDays": ["weekend"],
+    "goalAlignment": ["drive_traffic", "increase_ticket"],
+    "rationaleCode": "experience_bundle",
+    "rationaleText": "High perceived value with beverage anchor.",
+    "usageCount": 164,
+    "avgLift": 0.21,
+    "successRate": 0.7,
+    "socialCaption": "🍜 Night owls: Ramen + Gyoza + Boba for $17.99 this weekend only!",
+    "staffNotes": "Suggest spicy add-on for $1.",
+    "upsellItems": ["spicy bomb", "mochi dessert"],
+    "active": true
+  }
+]

@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model SpecialTemplate {
+  id             String   @id @default(cuid())
+  name           String
+  description    String
+  cuisine        String
+  category       String
+  components     Json
+  suggestedPrice Float
+  targetMargin   Float
+  bestTime       String[]
+  bestDays       String[]
+  goalAlignment  String[]
+  rationaleCode  String
+  rationaleText  String
+  usageCount     Int      @default(0)
+  avgLift        Float?
+  successRate    Float?
+  socialCaption  String?
+  staffNotes     String?
+  upsellItems    String[] @default([])
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  lastUsed       DateTime?
+
+  @@index([cuisine])
+  @@index([category])
+  @@index([usageCount])
+}
+
+model GeneratedSpecial {
+  id             String   @id @default(cuid())
+  userId         String?
+  sessionId      String
+  cuisine        String
+  goal           String
+  timeSlot       String
+  ingredients    String[]
+  targetMargin   String?
+  style          String
+  templateId     String
+  specialName    String
+  specialDesc    String
+  suggestedPrice Float
+  margin         Float
+  components     Json
+  rationale      String?
+  saved          Boolean  @default(false)
+  exported       Boolean  @default(false)
+  shared         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+
+  savedSpecials  SavedSpecial[]
+
+  @@index([userId])
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  firstName       String
+  restaurantName  String?
+  cuisine         String?
+  preferences     Json?
+  weeklyEmail     Boolean  @default(true)
+  pushEnabled     Boolean  @default(false)
+  pushSubscription Json?
+  lastActive      DateTime @default(now())
+  returningUser   Boolean  @default(false)
+  createdAt       DateTime @default(now())
+
+  savedSpecials   SavedSpecial[]
+}
+
+model SavedSpecial {
+  id         String   @id @default(cuid())
+  userId     String
+  specialId  String
+  implemented Boolean @default(false)
+  ordersTracked Int?
+  revenueTracked Float?
+  notes      String?
+  savedAt    DateTime @default(now())
+
+  generatedSpecial GeneratedSpecial @relation(fields: [specialId], references: [id])
+
+  @@unique([userId, specialId])
+  @@index([userId])
+}
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  sessionId  String
+  userId     String?
+  eventName  String
+  properties Json?
+  timestamp  DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([eventName])
+}

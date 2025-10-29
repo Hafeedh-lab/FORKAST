@@ -1,0 +1,27 @@
+[
+  {
+    "id": "mex_taco_trio_001",
+    "name": "Sunset Taco Trio",
+    "description": "3 Street Tacos + Drink",
+    "cuisine": "mexican",
+    "category": "drive_traffic",
+    "components": [
+      { "item": "Street taco", "qty": 3, "cogs": 1.1 },
+      { "item": "Fountain drink", "qty": 1, "cogs": 0.45 }
+    ],
+    "suggestedPrice": 10.99,
+    "targetMargin": 0.58,
+    "bestTime": ["dinner", "happy_hour"],
+    "bestDays": ["weekday"],
+    "goalAlignment": ["drive_traffic", "boost_margin"],
+    "rationaleCode": "psychological_pricing",
+    "rationaleText": "Bundle pricing drives perceived value.",
+    "usageCount": 342,
+    "avgLift": 0.23,
+    "successRate": 0.73,
+    "socialCaption": "🌮 Sunset Taco Trio: 3 tacos + drink for $10.99 tonight only!",
+    "staffNotes": "Pitch as best value bundle during happy hour.",
+    "upsellItems": ["chips & queso", "margarita"],
+    "active": true
+  }
+]

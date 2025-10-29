@@ -1,0 +1,28 @@
+[
+  {
+    "id": "usa_burger_combo_001",
+    "name": "Backyard Burger & Brew",
+    "description": "Smash burger with seasoned fries and a local draft",
+    "cuisine": "american",
+    "category": "boost_margin",
+    "components": [
+      { "item": "Smash burger", "qty": 1, "cogs": 2.85 },
+      { "item": "Seasoned fries", "qty": 1, "cogs": 0.75 },
+      { "item": "Draft beer", "qty": 1, "cogs": 1.1 }
+    ],
+    "suggestedPrice": 15.49,
+    "targetMargin": 0.6,
+    "bestTime": ["dinner", "happy_hour"],
+    "bestDays": ["thursday", "friday"],
+    "goalAlignment": ["boost_margin", "increase_ticket"],
+    "rationaleCode": "anchored_bundle",
+    "rationaleText": "Anchor pricing with premium beverage upsell.",
+    "usageCount": 218,
+    "avgLift": 0.19,
+    "successRate": 0.68,
+    "socialCaption": "🍔🔥 Tonight only: Burger & Brew for $15.49. Limited pours!",
+    "staffNotes": "Offer $3 dessert upsell with each combo.",
+    "upsellItems": ["dessert sampler", "premium toppings"],
+    "active": true
+  }
+]

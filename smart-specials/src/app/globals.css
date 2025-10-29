@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sea-green: #38845C;
+  --seasalt: #FAFAFA;
+  --air-force-blue: #5387AD;
+  --ash-gray: #BDCBBE;
+  --caf-noir: #473625;
+  --card-hover: #F3F4F6;
+  --badge-bg: #FEF3C7;
+  --badge-text: #92400E;
+  --font-heading: 'DM Sans', sans-serif;
+  --font-body: 'Clash Grotesk', sans-serif;
+}
+
+body {
+  background-color: var(--seasalt);
+  color: #1f2937;
+  font-family: var(--font-body);
+}
+
+button {
+  font-family: inherit;
+}
+
+.card {
+  @apply rounded-2xl border border-ash-gray/60 bg-white p-6 shadow-sm;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
