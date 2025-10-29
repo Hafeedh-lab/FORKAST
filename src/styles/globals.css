@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --sea-green: #38845C;
+    --seasalt: #FAFAFA;
+    --air-force-blue: #5387AD;
+    --ash-gray: #BDCBBE;
+    --caf-noir: #473625;
+  }
+
+  body {
+    @apply font-body text-caf-noir bg-seasalt antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-bold text-caf-noir;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply font-heading font-semibold px-6 py-3 rounded-lg transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-sea-green text-white hover:bg-[#2d6b4a] hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-secondary {
+    @apply bg-air-force-blue text-white hover:bg-[#3d6b8f];
+  }
+
+  .btn-outline {
+    @apply bg-transparent border-2 border-sea-green text-sea-green hover:bg-sea-green hover:text-white;
+  }
+
+  .input {
+    @apply font-body px-4 py-3 border-2 border-ash-gray rounded-lg text-base transition-colors bg-white focus:outline-none focus:border-sea-green focus:ring-2 focus:ring-sea-green/20;
+  }
+
+  .card {
+    @apply bg-white rounded-xl p-6 shadow-sm border border-ash-gray;
+  }
+
+  .progress-bar {
+    @apply h-2 rounded bg-ash-gray/60 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-sea-green transition-all duration-300;
+  }
+}

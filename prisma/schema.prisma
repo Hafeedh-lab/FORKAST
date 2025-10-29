@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CalculatorSubmission {
+  id                 String    @id @default(cuid())
+  avgTicket          Float
+  weeklyOrders       Int
+  foodCostPct        Float
+  promoUsage         PromoLevel
+  posSystem          String
+  locationCount      Int
+  annualRevenue      Float
+  estimatedUplift    Float
+  confidenceLow      Float
+  confidenceHigh     Float
+  paybackMonths      Float
+  pricingLever       Float
+  promoLever         Float
+  mixLever           Float
+  segment            String
+  confidence         String
+  methodology        String
+  email              String?
+  firstName          String?
+  lastName           String?
+  companyName        String?
+  phone              String?
+  timeline           Timeline?
+  ipAddress          String?
+  userAgent          String?
+  source             String?
+  medium             String?
+  campaign           String?
+  completed          Boolean   @default(false)
+  emailCaptured      Boolean   @default(false)
+  pdfGenerated       Boolean   @default(false)
+  pdfUrl             String?
+  demoBooked         Boolean   @default(false)
+  qualificationScore Int?
+  hubspotContactId   String?
+  hubspotDealId      String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  completedAt        DateTime?
+  emailCapturedAt    DateTime?
+
+  @@index([email])
+  @@index([createdAt])
+  @@index([completed])
+}
+
+enum PromoLevel {
+  NONE
+  LIGHT
+  MODERATE
+  HEAVY
+}
+
+enum Timeline {
+  ACTIVELY_EVALUATING
+  PLANNING_AHEAD
+  JUST_EXPLORING
+}
+
+model AnalyticsEvent {
+  id           String   @id @default(cuid())
+  sessionId    String
+  submissionId String?
+  eventName    String
+  properties   Json?
+  timestamp    DateTime @default(now())
+
+  @@index([sessionId])
+  @@index([eventName])
+  @@index([timestamp])
+}
