@@ -1,0 +1,44 @@
+import { ParseStatus, AnalysisStatus, ReviewStatus, ReportStatus, Priority } from '@prisma/client';
+
+export interface Submission {
+  id: string;
+  originalFileName: string;
+  fileType: string;
+  fileSize: number;
+  fileUrl: string;
+  locationCount: number;
+  lookingToOptimize: string;
+  cuisineType: string;
+  avgCheck?: number | null;
+  serviceStyle: string[];
+  businessGoal: string;
+  challenges: string[];
+  knowsFoodCosts: boolean;
+  avgFoodCostPct?: number | null;
+  posSystem?: string | null;
+  email: string;
+  firstName: string;
+  lastName?: string | null;
+  restaurantName: string;
+  phone?: string | null;
+  parseStatus: ParseStatus;
+  parseConfidence?: number | null;
+  parsedData?: unknown;
+  parseErrors?: unknown;
+  itemCount?: number | null;
+  categoriesFound: string[];
+  analysisStatus: AnalysisStatus;
+  recommendations?: unknown;
+  projectedUplift?: number | null;
+  reviewStatus: ReviewStatus;
+  assignedAnalyst?: string | null;
+  reportStatus: ReportStatus;
+  reportUrl?: string | null;
+  reportSentAt?: Date | null;
+  reportOpenedAt?: Date | null;
+  priorityTier: Priority;
+  slaDeadline: Date;
+  deliveryWindow: string;
+  createdAt: Date;
+  updatedAt: Date;
+}

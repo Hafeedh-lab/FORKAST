@@ -1,0 +1,155 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MenuSubmission {
+  id                String   @id @default(cuid())
+  originalFileName  String
+  fileType          String
+  fileSize          Int
+  fileUrl           String
+  locationCount     Int
+  lookingToOptimize String
+  cuisineType       String
+  avgCheck          Float?
+  serviceStyle      String[]
+  businessGoal      String
+  challenges        String[]
+  knowsFoodCosts    Boolean
+  avgFoodCostPct    Float?
+  posSystem         String?
+  email             String
+  firstName         String
+  lastName          String?
+  restaurantName    String
+  phone             String?
+  parseStatus       ParseStatus   @default(PENDING)
+  parseConfidence   Float?
+  parsedData        Json?
+  parseErrors       Json?
+  itemCount         Int?
+  categoriesFound   String[]
+  analysisStatus    AnalysisStatus @default(PENDING)
+  recommendations   Json?
+  projectedUplift   Float?
+  reviewStatus      ReviewStatus  @default(PENDING)
+  assignedAnalyst   String?
+  reviewStartedAt   DateTime?
+  reviewCompletedAt DateTime?
+  analystNotes      String?
+  flaggedIssues     String[]
+  reportStatus      ReportStatus @default(NOT_STARTED)
+  reportUrl         String?
+  reportSentAt      DateTime?
+  reportOpenedAt    DateTime?
+  priorityTier      Priority @default(STANDARD)
+  slaDeadline       DateTime
+  deliveryWindow    String
+  source            String?
+  ipAddress         String?
+  hubspotContactId  String?
+  demoBooked        Boolean @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  items             MenuItem[]
+  recommendationsRel Recommendation[]
+  analyticsEvents    AnalyticsEvent[]
+
+  @@index([email])
+  @@index([reviewStatus])
+  @@index([slaDeadline])
+  @@index([createdAt])
+}
+
+enum ParseStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  NEEDS_CLARIFICATION
+}
+
+enum AnalysisStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum ReviewStatus {
+  PENDING
+  IN_PROGRESS
+  APPROVED
+  NEEDS_EDIT
+  ESCALATED
+  REJECTED
+}
+
+enum ReportStatus {
+  NOT_STARTED
+  GENERATING
+  READY
+  SENT
+  OPENED
+}
+
+enum Priority {
+  VIP
+  PRIORITY
+  STANDARD
+  NURTURE
+}
+
+model MenuItem {
+  id             String @id @default(cuid())
+  submissionId   String
+  name           String
+  category       String?
+  price          Float?
+  description    String?
+  portionSize    String?
+  estimatedCogs  Float?
+  cogsConfidence Float?
+  popularityTier Int?
+  submission     MenuSubmission @relation(fields: [submissionId], references: [id])
+
+  @@index([submissionId])
+}
+
+model Recommendation {
+  id                String @id @default(cuid())
+  submissionId      String
+  itemId            String
+  rank              Int
+  currentPrice      Float
+  recommendedPrice  Float
+  changePct         Float
+  annualImpact      Float
+  rationale         String
+  confidence        Float
+  category          String
+  approved          Boolean @default(false)
+  analystEdited     Boolean @default(false)
+  submission        MenuSubmission @relation(fields: [submissionId], references: [id])
+  menuItem          MenuItem @relation(fields: [itemId], references: [id])
+
+  @@index([submissionId])
+}
+
+model AnalyticsEvent {
+  id           String   @id @default(cuid())
+  submissionId String?
+  eventName    String
+  properties   Json?
+  timestamp    DateTime @default(now())
+  submission   MenuSubmission? @relation(fields: [submissionId], references: [id])
+
+  @@index([submissionId])
+  @@index([eventName])
+}
